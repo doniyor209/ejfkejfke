@@ -1,0 +1,200 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container{
+    max-width: 1220px;
+    margin: 0 auto;
+}
+/* ===== HEADER ===== */
+header {
+    width: 100%;
+    position: fixed;
+    padding-bottom: 25px;
+    padding-top: 25px;
+    top: 0;
+    z-index: 100;
+
+    background: linear-gradient(
+        120deg,
+        #020024,
+        #0b2cff,
+        #0066ff,
+        #0b2cff,
+        #020024
+    );
+    background-size: 400% 400%;
+    animation: gradientFlow 12s ease-in-out infinite;
+
+    backdrop-filter: blur(8px);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ===== LOGO ===== */
+header img {
+    height: 42px;
+    cursor: pointer;
+}
+
+/* ===== NAV ===== */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    display: flex;
+    gap: 28px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* underline */
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #ffffff;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* ===== BUTTONS ===== */
+.HeaderButtons {
+    display: flex;
+    gap: 14px;
+}
+
+.HeaderButtons button {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* LOGIN */
+.HeaderButtons button:first-child {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.6);
+    color: #ffffff;
+}
+
+.HeaderButtons button:first-child:hover {
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 8px 24px rgba(0, 102, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+/* REGISTER */
+.HeaderButtons button:last-child {
+    background: #ffffff;
+    border: none;
+    color: #0b2cff;
+}
+
+.HeaderButtons button:last-child:hover {
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgba(0, 102, 255, 0.5);
+    transform: translateY(-2px);
+    color: #020024;
+}
+
+/* CLICK */
+.HeaderButtons button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    nav {
+        display: none;
+    }
+}
+
+
+.header {
+  width: 100%;
+  padding: 20px 0;
+  background: rgba(2,0,36,0.65);
+  backdrop-filter: blur(14px);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+.logout-btn {
+  margin-left: 20px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.6);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(255,255,255,0.15);
+  transform: scale(1.05);
+}

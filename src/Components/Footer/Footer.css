@@ -1,0 +1,161 @@
+/* ================= Footer ================= */
+.footer {
+  margin-top: 120px;
+  padding-top: 80px;
+  background: rgba(2, 0, 36, 0.65);
+  backdrop-filter: blur(14px);
+  color: #ffffff;
+  transition: background 0.5s ease;
+}
+
+/* Darker theme */
+body.darker-theme {
+  background: linear-gradient(120deg, #000010, #02002a, #000010);
+}
+
+.footer.darker {
+  background: rgba(0, 0, 15, 0.85);
+}
+
+/* Fade-in animation */
+.fade-in-footer {
+  opacity: 0;
+  transform: translateY(60px);
+  animation: footerFade 1.4s ease forwards;
+}
+
+@keyframes footerFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Layout */
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding-bottom: 50px;
+}
+
+/* Titles */
+.footer-col h3 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+.footer-col h4 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #e0e0ff;
+}
+
+/* Text */
+.footer-col p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ================= Apple-style underline ================= */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  display: inline-block;
+  margin-bottom: 12px;
+  position: relative;
+  cursor: pointer;
+  color: rgba(255,255,255,0.8);
+}
+
+.footer-col ul li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #ffffff;
+  transition: width 0.35s ease;
+}
+
+.footer-col ul li:hover::after {
+  width: 100%;
+}
+
+/* ================= Social icons (text-style) ================= */
+.socials {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.socials a {
+  position: relative;
+  text-decoration: none;
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+}
+
+.socials a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #ffd700;
+  transition: width 0.3s ease;
+}
+
+.socials a:hover::after {
+  width: 100%;
+}
+
+/* ================= Theme button ================= */
+.theme-btn {
+  margin-top: 10px;
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+  background: rgba(255,255,255,0.15);
+  transform: scale(1.05);
+}
+
+/* Bottom */
+.footer-bottom {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1000px) {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .socials {
+    justify-content: center;
+  }
+}
